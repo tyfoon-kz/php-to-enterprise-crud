@@ -1,99 +1,58 @@
-# PHP to Enterprise CRUD Reference Repo
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-Этот каталог зарезервирован под отдельный git-репозиторий курса `php-to-enterprise-crud`.
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-Курс ведет студента от голого `PHP` до корпоративного CRUD на `Laravel 13` и `Filament`. Репозиторий нужен не как "папка с примерами", а как учебная история изменений: каждая домашка и каждый крупный этап должны жить в отдельной ветке, чтобы проверка могла сравнивать решение студента с ожидаемым результатом.
+## About Laravel
 
-## Сквозной проект
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-`NSI management system` - система управления справочниками.
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-Основные сущности:
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-- `products`;
-- `categories`;
-- `units`;
-- `suppliers`;
-- `users`;
-- `roles` или permissions на этапе Laravel/Filament.
+## Learning Laravel
 
-## Корень проекта
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
-Контракт курса: после `git clone` студент всегда работает в корне репозитория `php-to-enterprise-crud`.
+In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-```bash
-git clone git@github.com:tyfoon-kz/php-to-enterprise-crud.git
-cd php-to-enterprise-crud
-```
+You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
 
-Plain PHP этап создает `public/`, `src/`, `storage/`, `scripts/`, `docs/`, `notes/` прямо в корне. Laravel этап с модуля 12 также живет прямо в корне: `composer.json`, `artisan`, `app/`, `routes/`, `database/` и остальные файлы Laravel не должны оказываться внутри дополнительной папки `product-nsi/`.
+## Agentic Development
 
-Подробный контракт зафиксирован в `docs/project-root-contract.md`. Все проверки и эталонные ветки должны использовать именно эти относительные пути.
-
-## Среда
-
-Проект должен запускаться в Docker-окружении из курса `docker-engineering-environment`.
-
-Базовый runtime:
-
-- `nginx`;
-- `php-fpm`;
-- `php-cli`;
-- `composer`;
-- `postgres` или `mysql`;
-- `redis` для Laravel cache/queue modules;
-- `mailpit` или аналогичный mail catcher для инфраструктурных уроков.
-
-## Ветки
-
-- `main` - стартовая база проекта.
-- `homework-*` - эталонные решения домашних заданий.
-- `exam-*` - экзаменационные сценарии.
-
-Полная сетка веток зафиксирована в `docs/branch-map.md`. Сейчас курс содержит 101 домашнее задание, и каждая ветка должна соответствовать конкретному `homework.md` внутри `../modules/*/lessons/*`.
-
-Важно: `docs/branch-map.md` - это целевая сетка публикации. Перед продажей курса нужно создать или обновить фактические `homework-*` ветки под эту сетку. Старые ветки из черновой версии курса не считаются достаточными эталонами.
-
-Проверка готовности веток:
+Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
 
 ```bash
-scripts/validate-reference-branches.sh
+composer require laravel/boost --dev
+
+php artisan boost:install
 ```
 
-Скрипт обязан завершаться ошибкой, пока фактические эталонные ветки не созданы. Для публикации он должен проходить без списка `Missing homework branches`.
+Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
 
-Проверка структуры курса и самодостаточности домашних заданий:
+## Contributing
 
-```bash
-scripts/validate-course-structure.sh
-scripts/validate-homework-self-contained.sh
-```
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-## Правило для каждой ветки
+## Code of Conduct
 
-Ветка должна содержать:
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-- рабочий код;
-- README или `docs/homework.md` с командами запуска;
-- явный список проверок;
-- минимальный seed/demo data, если задача требует данных;
-- тест или smoke-сценарий там, где это уместно.
+## Security Vulnerabilities
 
-Пример минимального smoke-сценария:
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-```bash
-docker compose up -d
-docker compose exec php composer install
-docker compose exec php php -v
-curl -i http://localhost/products
-```
+## License
 
-## Связь с курсом
-
-Содержательные файлы курса находятся уровнем выше:
-
-- `../plan.md`
-- `../modules/*/module.md`
-- `../exam/course-exam.md`
-
-Перед публикацией нужно создать или обновить фактические эталонные ветки из `docs/branch-map.md`.
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

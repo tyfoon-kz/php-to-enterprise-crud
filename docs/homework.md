@@ -1,21 +1,47 @@
 # Homework 15-01 Reference: Filament Install and Admin Access
 
-Scope: minimal Filament 5 install, panel provider, admin user seed, and server-side panel access. No NSI resources from later lessons are included.
+This branch is the minimal reference state after installing Laravel 13 and
+Filament 5 panel builder. It intentionally contains only the admin panel setup
+for this lesson: no NSI resources, products, or final-project CRUD from later
+lessons.
 
-## Commands
+## Required Checks
 
 ```bash
-node -v
-npm -v
-composer require filament/filament:"^5.0"
+composer install
 npm install
 npm run build
-php artisan filament:install --panels
-php artisan migrate --seed --class=AdminUserSeeder
 php artisan route:list | grep admin
 php artisan test
 ```
 
-Composer installs PHP packages and registers the Laravel/Filament server-side code. npm installs frontend packages, and `npm run build` compiles the Vite assets that the panel expects in a production-like build.
+## Composer and npm/Vite
 
-`is_admin` is a beginner simplification. It is still checked server-side in `User::canAccessPanel()`.
+Composer installs PHP dependencies from `composer.lock`, including
+`laravel/framework` and `filament/filament`. It also runs Laravel package
+discovery so PHP service providers and Artisan commands are available.
+
+npm installs frontend tooling from `package-lock.json`. Vite is the frontend
+bundler; `npm run build` compiles the Laravel application assets into
+`public/build` for a production-like asset check.
+
+## Admin User
+
+The admin panel is registered in `bootstrap/providers.php` through
+`App\Providers\Filament\AdminPanelProvider`. The panel lives at `/admin`.
+
+Access is checked server-side in `App\Models\User::canAccessPanel()`. A user
+can access the admin panel only when `is_admin` is true.
+
+Create the deterministic lesson admin account with:
+
+```bash
+php artisan migrate --seed
+```
+
+Credentials:
+
+```text
+Email: admin@example.com
+Password: password
+```
