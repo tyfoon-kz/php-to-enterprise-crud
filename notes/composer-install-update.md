@@ -1,0 +1,1 @@
+`composer install` reproduces composer.lock. `composer update` resolves newer allowed versions and should be used deliberately, especially before committing lock changes. Vendor is generated locally and is ignored.

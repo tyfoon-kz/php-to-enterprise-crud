@@ -1,0 +1,9 @@
+{
+    "name": "course/product-crud-reference",
+    "description": "Composer dependency and lock homework",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "ramsey/uuid": "^4.7"
+    }
+}
