@@ -1,0 +1,1 @@
+<?php declare(strict_types=1); namespace App\Domain; final class Category { public function __construct(private string $name) {} public function name(): string { return $this->name; } }
