@@ -1,0 +1,8 @@
+{
+    "name": "course/product-crud-reference",
+    "description": "Minimal Composer entry point homework",
+    "type": "project",
+    "require": {
+        "php": ">=8.2"
+    }
+}
