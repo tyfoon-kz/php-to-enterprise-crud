@@ -1,0 +1,1 @@
+<?php declare(strict_types=1); namespace App\Import; final class JsonProductImport extends ProductImport { protected function readRows(string $source): array { return json_decode($source, true, flags: JSON_THROW_ON_ERROR); } }

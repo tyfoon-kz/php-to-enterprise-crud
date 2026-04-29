@@ -1,0 +1,1 @@
+<?php declare(strict_types=1); namespace App\Import; final class CsvProductImport extends ProductImport { protected function readRows(string $source): array { $lines = array_filter(array_map('trim', explode("\n", $source))); $header = str_getcsv(array_shift($lines)); return array_map(fn(string $line): array => array_combine($header, str_getcsv($line)), $lines); } }
