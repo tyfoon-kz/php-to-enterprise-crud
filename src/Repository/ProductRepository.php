@@ -1,0 +1,1 @@
+<?php declare(strict_types=1); namespace App\Repository; interface ProductRepository { public function find(int $id): ?object; public function save(object $product): void; }

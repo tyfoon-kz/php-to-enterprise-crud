@@ -1,0 +1,1 @@
+<?php declare(strict_types=1); namespace App\Import; abstract class ProductImport { final public function import(string $source): array { return $this->readRows($source); } abstract protected function readRows(string $source): array; }
