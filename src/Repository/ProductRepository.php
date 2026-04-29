@@ -1,0 +1,1 @@
+<?php declare(strict_types=1); namespace App\Repository; use App\Domain\Product; interface ProductRepository { /** @return list<Product> */ public function all(): array; public function find(int $id): ?Product; public function save(Product $product): void; public function delete(int $id): void; }
