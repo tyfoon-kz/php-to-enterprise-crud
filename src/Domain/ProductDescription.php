@@ -1,0 +1,1 @@
+<?php declare(strict_types=1); namespace App\Domain; use InvalidArgumentException; final readonly class ProductDescription { public function __construct(private string $value) { if (mb_strlen(trim($value)) < 10) throw new InvalidArgumentException('Description is too short.'); } public function value(): string { return $this->value; } }
