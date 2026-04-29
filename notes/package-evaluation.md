@@ -1,0 +1,1 @@
+Constraint ^4.7 allows compatible 4.x updates but not 5.0. Major updates need release-note review. Good Packagist signals: maintained releases, clear license, tests, documentation, active issue handling and no unnecessary transitive risk. require is for runtime packages; require-dev is for tooling.
