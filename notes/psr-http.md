@@ -1,0 +1,1 @@
+PSR-4 defines autoload mapping. PSR-7 describes HTTP messages, PSR-15 describes middleware/handlers, and PSR-17 describes factories for HTTP message objects. PSR-1 and PSR-12 guide names and formatting.
