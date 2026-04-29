@@ -1,0 +1,41 @@
+{
+    "name": "tyfoon-kz/php-to-enterprise-crud-reference",
+    "description": "Reference Product CRUD solutions for SQL, PDO and testing modules.",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "ext-pdo": "*",
+        "ext-pdo_pgsql": "*"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:unit": "phpunit --testsuite Unit",
+        "test:integration": "phpunit --testsuite Integration",
+        "cs:check": "php-cs-fixer fix --dry-run --diff --using-cache=no --allow-unsupported-php-version=yes",
+        "cs:fix": "php-cs-fixer fix --using-cache=no --allow-unsupported-php-version=yes",
+        "quality": [
+            "@test",
+            "@cs:check"
+        ]
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.0"
+        },
+        "sort-packages": true
+    }
+}
