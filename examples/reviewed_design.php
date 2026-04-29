@@ -1,0 +1,1 @@
+<?php declare(strict_types=1); require __DIR__.'/../src/Product.php'; require __DIR__.'/../src/ProductRepository.php'; require __DIR__.'/../src/InMemoryProductRepository.php'; $repo = new InMemoryProductRepository(); $product = new Product(1, 'Desk lamp'); $repo->save($product); $repo->find(1)?->rename('Adjustable desk lamp'); echo $repo->find(1)?->name() . PHP_EOL;

@@ -1,0 +1,1 @@
+<?php declare(strict_types=1); final class InMemoryProductRepository implements ProductRepository { private array $items = []; public function save(Product $product): void { $this->items[$product->id()] = $product; } public function find(int $id): ?Product { return $this->items[$id] ?? null; } }

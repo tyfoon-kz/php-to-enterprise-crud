@@ -1,0 +1,1 @@
+<?php declare(strict_types=1); final class Product { public function __construct(private int $id, private string $name) {} public function rename(string $name): void { $this->name = trim($name); } public function id(): int { return $this->id; } public function name(): string { return $this->name; } }
