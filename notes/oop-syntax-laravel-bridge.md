@@ -1,0 +1,1 @@
+Enums later map naturally to Laravel casts. Readonly DTOs fit request data. Static constructors such as Money::fromCents express named creation, while static properties should not become application storage. Traits should model one small capability.
