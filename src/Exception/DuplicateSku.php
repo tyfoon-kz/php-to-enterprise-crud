@@ -1,0 +1,1 @@
+<?php declare(strict_types=1); namespace App\Exception; final class DuplicateSku extends ProductException { public static function forSku(string $sku): self { return new self("Product SKU {$sku} already exists."); } }

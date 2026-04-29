@@ -1,0 +1,1 @@
+<?php declare(strict_types=1); namespace App\Exception; final class ProductNotFound extends ProductException { public static function forId(int $id): self { return new self("Product {$id} was not found."); } }
