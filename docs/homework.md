@@ -8,4 +8,6 @@ Scope: deployment and operations checklist only. No Filament/admin code from Mod
 cat docs/deployment-checklist.md
 cat deploy/supervisor-product-nsi-queue.conf
 cat deploy/release-commands.sh
+grep -n "npm install" docs/deployment-checklist.md deploy/release-commands.sh
+grep -n "npm run build" docs/deployment-checklist.md deploy/release-commands.sh
 ```
